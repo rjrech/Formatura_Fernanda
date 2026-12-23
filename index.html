@@ -713,12 +713,12 @@ document.getElementById('rsvp').addEventListener('submit', async (e) => {
   status.textContent = 'Registrando sua confirmação...';
 
   try {
-    // O Apps Script recebe os campos como dados de formulário.
+    // O modo no-cors envia a requisição, mas não permite ler a resposta do Apps Script.
+    // Portanto, não declaramos sucesso nem apagamos os dados antes de verificar a planilha.
     await fetch(RSVP_ENDPOINT, { method: 'POST', mode: 'no-cors', body: payload });
-    status.textContent = 'Sua resposta foi encaminhada. Obrigada por confirmar sua presença!';
-    form.reset();
+    status.textContent = 'Solicitação enviada ao servidor. A gravação ainda precisa ser conferida na planilha; seus dados foram mantidos caso seja necessário tentar novamente.';
   } catch (error) {
-    status.textContent = 'Não foi possível enviar agora. Tente novamente em alguns instantes.';
+    status.textContent = 'Não foi possível enviar a solicitação. Seus dados foram mantidos; tente novamente.';
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = 'ENVIAR CONFIRMAÇÃO';
