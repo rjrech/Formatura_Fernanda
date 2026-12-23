@@ -715,7 +715,7 @@ document.getElementById('rsvp').addEventListener('submit', async (e) => {
   try {
     // O Apps Script recebe os campos como dados de formulário.
     await fetch(RSVP_ENDPOINT, { method: 'POST', mode: 'no-cors', body: payload });
-    status.textContent = 'Sua resposta foi enviada. Obrigada por confirmar sua presença!';
+    status.textContent = 'Sua resposta foi encaminhada. Obrigada por confirmar sua presença!';
     form.reset();
   } catch (error) {
     status.textContent = 'Não foi possível enviar agora. Tente novamente em alguns instantes.';
