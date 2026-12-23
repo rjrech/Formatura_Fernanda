@@ -605,7 +605,7 @@ footer{background:#101d16;color:#9da69b;text-align:center;padding:14px;font:8px 
  </div>
  <p class="gallery-hint">Deslize para o lado para ver as próximas fotos</p>
 </div></section>
-<section class="count"><div class="section-icon">✧</div><h2>Está chegando!</h2><p class="copy" id="countText">Festa de Formatura • 16 de julho de 2027 às 21h</p>
+<section class="count"><div class="section-icon">✧</div><h2>Está chegando!</h2><p class="copy" id="countText">Colação de Grau • 16 de julho de 2027 às 18h</p>
 <div class="count-grid" id="countGrid" hidden><div><strong id="dd">000</strong><small>Dias</small></div><div><strong id="hh">00</strong><small>Horas</small></div><div><strong id="mm">00</strong><small>Minutos</small></div><div><strong id="ss">00</strong><small>Segundos</small></div></div></section>
 
 <section class="events" id="eventos">
@@ -747,8 +747,8 @@ footer{background:#101d16;color:#9da69b;text-align:center;padding:14px;font:8px 
 <footer>CONVITE DIGITAL • FORMATURA MEDICINA 2027</footer></div>
 <script>
 // Personalização da produção: preencher data, endereços, links e telefone.
-// Contagem regressiva para a Festa de Recepção: 16/07/2027 às 21h.
-const eventDate = "2027-07-16T21:00:00-03:00";
+// Contagem regressiva para a Colação de Grau: 16/07/2027 às 18h.
+const eventDate = "2027-07-16T18:00:00-03:00";
 // Links do Google Maps, se disponíveis:
 const mapsGraduation = "";
 const mapsParty = "";
@@ -774,7 +774,7 @@ function moveGallery(direction){
 gallery.addEventListener('scroll',()=>{window.requestAnimationFrame(updateGalleryCounter);},{passive:true});
 updateGalleryCounter();
 
-if(eventDate){document.getElementById('countGrid').hidden=false;document.getElementById('countText').textContent='Festa de Formatura • 16 de julho de 2027 às 21h.';function update(){let t=Math.max(0,new Date(eventDate)-new Date());document.getElementById('dd').textContent=String(Math.floor(t/86400000)).padStart(3,'0');document.getElementById('hh').textContent=String(Math.floor(t%86400000/3600000)).padStart(2,'0');document.getElementById('mm').textContent=String(Math.floor(t%3600000/60000)).padStart(2,'0');document.getElementById('ss').textContent=String(Math.floor(t%60000/1000)).padStart(2,'0')}update();setInterval(update,1000);}
+if(eventDate){document.getElementById('countGrid').hidden=false;document.getElementById('countText').textContent='Colação de Grau • 16 de julho de 2027 às 18h.';function update(){let t=Math.max(0,new Date(eventDate)-new Date());document.getElementById('dd').textContent=String(Math.floor(t/86400000)).padStart(3,'0');document.getElementById('hh').textContent=String(Math.floor(t%86400000/3600000)).padStart(2,'0');document.getElementById('mm').textContent=String(Math.floor(t%3600000/60000)).padStart(2,'0');document.getElementById('ss').textContent=String(Math.floor(t%60000/1000)).padStart(2,'0')}update();setInterval(update,1000);}
 // URL do Google Apps Script publicado como Web App.
 // Após publicar o script, cole aqui o endereço terminado em /exec.
 const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzssmL0SlWDHI0uP6OPndcoQlQRe4qcOdB7s_bYwrpV14Mu08EBrCzOPmf2m8PVo0q3/exec";
