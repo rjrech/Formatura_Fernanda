@@ -501,6 +501,82 @@ footer{background:#101d16;color:#9da69b;text-align:center;padding:14px;font:8px 
 
 
 .confirm-box .submit:disabled{opacity:.65;cursor:wait}
+
+
+/* Seção PIX — alinhada à identidade visual já aprovada */
+.pix-gift{
+ background:#f7f5ef;
+ padding:52px 25px 58px;
+ text-align:center;
+}
+.pix-card{
+ width:100%;
+ max-width:390px;
+ margin:23px auto 0;
+ padding:24px 18px 22px;
+ background:#fffefa;
+ border:1px solid #d5cbb3;
+ box-shadow:0 5px 15px #1d302512;
+ text-align:center;
+}
+.pix-message{
+ max-width:330px;
+ margin:0 auto 22px;
+ color:#62675f;
+ font:13px/1.85 Arial,sans-serif;
+}
+.pix-key-label{
+ margin:0 0 8px;
+ color:#9a8658;
+ font:8px Arial,sans-serif;
+ letter-spacing:.2em;
+}
+.pix-key-value{
+ width:100%;
+ margin:0 auto 15px;
+ padding:13px 10px;
+ border:1px dashed #b49a63;
+ background:#f8f6ef;
+ color:#263b31;
+ font:21px/1.2 'Courier New',monospace;
+ letter-spacing:.08em;
+ user-select:all;
+ overflow-wrap:anywhere;
+}
+.pix-copy-button{
+ display:block;
+ width:100%;
+ min-height:44px;
+ padding:13px 14px;
+ border:1px solid #b49a63;
+ background:#263b31;
+ color:#fffefa;
+ cursor:pointer;
+ font:9px Arial,sans-serif;
+ letter-spacing:.15em;
+ text-transform:uppercase;
+ transition:background .2s ease,color .2s ease;
+}
+.pix-copy-button:hover{background:#1c3025}
+.pix-copy-button:focus-visible{outline:2px solid #b49a63;outline-offset:3px}
+.pix-copy-status{
+ min-height:15px;
+ margin:10px 0 19px;
+ color:#8a897f;
+ font:10px/1.6 Arial,sans-serif;
+}
+.pix-thanks{
+ max-width:330px;
+ margin:0 auto;
+ color:#62675f;
+ font:12px/1.8 Arial,sans-serif;
+}
+@media(max-width:380px){
+ .pix-gift{padding:48px 20px 52px}
+ .pix-card{padding:22px 15px 20px}
+ .pix-key-value{font-size:19px}
+}
+
 </style>
 </head>
 <body>
@@ -529,13 +605,14 @@ footer{background:#101d16;color:#9da69b;text-align:center;padding:14px;font:8px 
  </div>
  <p class="gallery-hint">Deslize para o lado para ver as próximas fotos</p>
 </div></section>
-<section class="count"><div class="section-icon">✧</div><h2>Está chegando!</h2><p class="copy" id="countText">16 de julho de 2027</p>
+<section class="count"><div class="section-icon">✧</div><h2>Está chegando!</h2><p class="copy" id="countText">Festa de Formatura • 16 de julho de 2027 às 21h</p>
 <div class="count-grid" id="countGrid" hidden><div><strong id="dd">000</strong><small>Dias</small></div><div><strong id="hh">00</strong><small>Horas</small></div><div><strong id="mm">00</strong><small>Minutos</small></div><div><strong id="ss">00</strong><small>Segundos</small></div></div></section>
+
 <section class="events" id="eventos">
   <div class="event-card">
     <h3>Culto Ecumênico</h3>
     <span class="event-meta-label">DATA E HORÁRIO</span>
-    <p class="event-date-time">15 · 07 · 2027 · 18:00</p>
+    <p class="event-date-time">15 · 07 · 2027 · 19:00</p>
     <span class="event-meta-label">LOCAL</span>
     <p class="event-place">Basílica Santuário Sagrado Coração Misericordioso de Jesus</p>
     <div class="event-actions">
@@ -569,7 +646,7 @@ footer{background:#101d16;color:#9da69b;text-align:center;padding:14px;font:8px 
   </div>
 
   <div class="event-card">
-    <h3>Festa de Recepção de Formatura</h3>
+    <h3>Festa de Formatura</h3>
     <span class="event-meta-label">DATA E HORÁRIO</span>
     <p class="event-date-time">16 · 07 · 2027 · 21:00</p>
     <span class="event-meta-label">LOCAL</span>
@@ -586,6 +663,29 @@ footer{background:#101d16;color:#9da69b;text-align:center;padding:14px;font:8px 
     </div>
   </div>
 </section>
+
+<section class="dark-panel"><div class="section-icon">✧</div><h2>Confirmação</h2><div class="info-card"><h3>Este momento é especial</h3><p>Esse evento foi planejado com muito carinho, e você foi escolhido(a) para compartilhar esse momento tão importante! A sua presença é o que vai deixar tudo perfeito. Por favor, peço apenas que confirme a sua participação até o dia 11.06.2027</p></div></section>
+<section class="confirm" id="presenca"><div class="section-icon">♡</div><h2>Presença</h2><p class="copy">Por favor, confirme sua presença preenchendo os dados abaixo.</p>
+<form class="confirm-box" id="rsvp">
+ <div class="field"><label for="nome">Nome completo</label><input id="nome" name="nome" required autocomplete="name" placeholder="Seu nome"></div>
+ <div class="field"><label for="presencaSelect">Você poderá comparecer?</label><select id="presencaSelect" name="presenca" required><option value="">Selecione</option><option value="Sim, estarei presente!">Sim, estarei presente!</option><option value="Não poderei comparecer.">Não poderei comparecer</option></select></div>
+ <div class="field"><label for="recado">Deixe uma mensagem (opcional)</label><textarea id="recado" name="mensagem" placeholder="Uma mensagem para Fernanda..."></textarea></div>
+ <button class="submit" type="submit">Enviar confirmação</button>
+ <p class="note" id="status" aria-live="polite">Sua resposta será registrada na lista de confirmações da formatura.</p>
+</form></section>
+<section class="pix-gift" id="presente">
+ <div class="section-icon">♡</div>
+ <h2>Um gesto de carinho</h2>
+ <div class="pix-card">
+  <p class="pix-message">Sua presença será o meu maior presente!<br><br>Mas, se desejar contribuir com essa nova etapa da minha vida, a chave do PIX é o meu telefone:</p>
+  <div class="pix-key-label">CHAVE PIX</div>
+  <div class="pix-key-value" id="pixKeyValue">51991930404</div>
+  <button class="pix-copy-button" id="copyPixKey" type="button">Copiar chave PIX</button>
+  <p class="pix-copy-status" id="pixCopyStatus" aria-live="polite">Toque no botão para copiar a chave.</p>
+  <p class="pix-thanks">Qualquer contribuição será recebida com muito carinho e amor, Obrigada !</p>
+ </div>
+</section>
+<section class="dark-panel"><div class="section-icon">✧</div><h2>Dress Code</h2><div class="info-card"><h3>Traje esporte fino</h3><p>Para celebrar essa noite, sugerimos traje esporte fino. O mais importante é estar confortável para aproveitar cada momento.</p></div><div class="info-card"><h3>Homenagens</h3><p>À minha família, aos amigos e a todos que caminharam comigo: obrigada por fazerem parte dessa história.</p></div></section>
 <section class="hotel-section" id="hospedagem">
   <p class="hotel-kicker">Para quem vem de fora</p>
   <h2 class="hotel-title">Onde se hospedar</h2>
@@ -642,24 +742,13 @@ footer{background:#101d16;color:#9da69b;text-align:center;padding:14px;font:8px 
   </div>
   <p class="hotel-footnote">As informações sobre hospedagem, valores e reservas devem ser confirmadas diretamente com cada estabelecimento.</p>
 </section>
-
-<section class="dark-panel"><div class="section-icon">✧</div><h2>Confirmação</h2><div class="info-card"><h3>Este momento é especial</h3><p>Esse evento foi planejado com muito carinho, e você foi escolhido(a) para compartilhar esse momento tão importante! A sua presença é o que vai deixar tudo perfeito. Por favor, peço apenas que confirme a sua participação até o dia 11.06.2027</p></div></section>
-<section class="confirm" id="presenca"><div class="section-icon">♡</div><h2>Presença</h2><p class="copy">Por favor, confirme sua presença preenchendo os dados abaixo.</p>
-<form class="confirm-box" id="rsvp">
- <div class="field"><label for="nome">Nome completo</label><input id="nome" name="nome" required autocomplete="name" placeholder="Seu nome"></div>
- <div class="field"><label for="presencaSelect">Você poderá comparecer?</label><select id="presencaSelect" name="presenca" required><option value="">Selecione</option><option value="Sim, estarei presente!">Sim, estarei presente!</option><option value="Não poderei comparecer.">Não poderei comparecer</option></select></div>
- <div class="field"><label for="recado">Deixe uma mensagem (opcional)</label><textarea id="recado" name="mensagem" placeholder="Uma mensagem para Fernanda..."></textarea></div>
- <button class="submit" type="submit">Enviar confirmação</button>
- <p class="note" id="status" aria-live="polite">Sua resposta será registrada na lista de confirmações da formatura.</p>
-</form></section>
-<section class="dark-panel"><div class="section-icon">✧</div><h2>Dress Code</h2><div class="info-card"><h3>Traje esporte fino</h3><p>Para celebrar essa noite, sugerimos traje esporte fino. O mais importante é estar confortável para aproveitar cada momento.</p></div><div class="info-card"><h3>Homenagens</h3><p>À minha família, aos amigos e a todos que caminharam comigo: obrigada por fazerem parte dessa história.</p></div></section>
 <section class="history"><div class="section-icon">♡</div><h2>Uma mensagem</h2><p class="copy">Os momentos felizes da vida ficam ainda mais especiais quando temos ao nosso lado pessoas queridas. Esta conquista também é de vocês, que torceram, apoiaram e fizeram parte de cada passo. Espero encontrar você para celebrar comigo!</p><div class="signature">Fernanda</div><p class="cap">Medicina • Turma 212</p></section>
-<div class="end"><div class="section-icon">✧</div><h2>Até lá!</h2><p class="copy">Será uma alegria ter você comigo neste dia inesquecível.</p><div class="signature">Fernanda</div><div class="end-nav"><a href="#topo">Início</a><a href="#historia">Minha história</a><a href="#eventos">Eventos</a><a href="#hospedagem">Hospedagem</a><a href="#presenca">Presença</a></div></div>
+<div class="end"><div class="section-icon">✧</div><h2>Até lá!</h2><p class="copy">Será uma alegria ter você comigo neste dia inesquecível.</p><div class="signature">Fernanda</div><div class="end-nav"><a href="#topo">Início</a><a href="#historia">Minha história</a><a href="#eventos">Eventos</a><a href="#presenca">Presença</a><a href="#hospedagem">Hospedagem</a></div></div>
 <footer>CONVITE DIGITAL • FORMATURA MEDICINA 2027</footer></div>
 <script>
 // Personalização da produção: preencher data, endereços, links e telefone.
-// Data informada: 16/07/2027. Como o horário não foi informado, o contador usa o início do dia.
-const eventDate = "2027-07-16T00:00:00-03:00";
+// Contagem regressiva para a Festa de Recepção: 16/07/2027 às 21h.
+const eventDate = "2027-07-16T21:00:00-03:00";
 // Links do Google Maps, se disponíveis:
 const mapsGraduation = "";
 const mapsParty = "";
@@ -685,7 +774,7 @@ function moveGallery(direction){
 gallery.addEventListener('scroll',()=>{window.requestAnimationFrame(updateGalleryCounter);},{passive:true});
 updateGalleryCounter();
 
-if(eventDate){document.getElementById('countGrid').hidden=false;document.getElementById('countText').textContent='16 de julho de 2027 • Um dia para guardar na memória.';function update(){let t=Math.max(0,new Date(eventDate)-new Date());document.getElementById('dd').textContent=String(Math.floor(t/86400000)).padStart(3,'0');document.getElementById('hh').textContent=String(Math.floor(t%86400000/3600000)).padStart(2,'0');document.getElementById('mm').textContent=String(Math.floor(t%3600000/60000)).padStart(2,'0');document.getElementById('ss').textContent=String(Math.floor(t%60000/1000)).padStart(2,'0')}update();setInterval(update,1000);}
+if(eventDate){document.getElementById('countGrid').hidden=false;document.getElementById('countText').textContent='Festa de Formatura • 16 de julho de 2027 às 21h.';function update(){let t=Math.max(0,new Date(eventDate)-new Date());document.getElementById('dd').textContent=String(Math.floor(t/86400000)).padStart(3,'0');document.getElementById('hh').textContent=String(Math.floor(t%86400000/3600000)).padStart(2,'0');document.getElementById('mm').textContent=String(Math.floor(t%3600000/60000)).padStart(2,'0');document.getElementById('ss').textContent=String(Math.floor(t%60000/1000)).padStart(2,'0')}update();setInterval(update,1000);}
 // URL do Google Apps Script publicado como Web App.
 // Após publicar o script, cole aqui o endereço terminado em /exec.
 const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzssmL0SlWDHI0uP6OPndcoQlQRe4qcOdB7s_bYwrpV14Mu08EBrCzOPmf2m8PVo0q3/exec";
@@ -729,8 +818,8 @@ document.getElementById('rsvp').addEventListener('submit', async (e) => {
 const calendarEvents = {
   culto: {
     title: "Culto Ecumênico • Formatura Fernanda",
-    start: "20270715T180000",
-    end: "20270715T190000",
+    start: "20270715T190000",
+    end: "20270715T200000",
     location: "Basílica Santuário Sagrado Coração Misericordioso de Jesus"
   },
   colacao: {
@@ -740,7 +829,7 @@ const calendarEvents = {
     location: "AM Master Hall"
   },
   recepcao: {
-    title: "Festa de Recepção • Formatura Fernanda",
+    title: "Festa de Formatura • Fernanda",
     start: "20270716T210000",
     end: "20270716T220000",
     location: "Restaurante Nono Tchillo"
@@ -800,6 +889,48 @@ function saveEventToCalendar(id) {
   },1250);
  }
  trigger.addEventListener('click',openInvite);
+})();
+</script>
+
+
+<script>
+// Copiar a chave PIX, com alternativa para navegadores sem Clipboard API.
+(function(){
+ const button = document.getElementById('copyPixKey');
+ const keyElement = document.getElementById('pixKeyValue');
+ const status = document.getElementById('pixCopyStatus');
+ if (!button || !keyElement || !status) return;
+ const key = keyElement.textContent.trim();
+ function fallbackCopy(){
+  const field = document.createElement('textarea');
+  field.value = key;
+  field.setAttribute('readonly', '');
+  field.style.position = 'fixed';
+  field.style.opacity = '0';
+  field.style.pointerEvents = 'none';
+  document.body.appendChild(field);
+  field.focus();
+  field.select();
+  field.setSelectionRange(0, field.value.length);
+  const copied = document.execCommand('copy');
+  field.remove();
+  if (!copied) throw new Error('Falha ao copiar a chave.');
+ }
+ button.addEventListener('click', async function(){
+  try {
+   if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(key); }
+    catch (_) { fallbackCopy(); }
+   } else {
+    fallbackCopy();
+   }
+   button.textContent = 'CHAVE COPIADA!';
+   status.textContent = 'Chave PIX copiada. Agora é só colar no aplicativo do seu banco.';
+   window.setTimeout(function(){ button.textContent = 'COPIAR CHAVE PIX'; }, 2500);
+  } catch (error) {
+   status.textContent = 'Não foi possível copiar automaticamente. Selecione a chave acima para copiá-la.';
+  }
+ });
 })();
 </script>
 
